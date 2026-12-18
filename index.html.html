@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Guia de Pesca - Stardew Valley (Checklist Completo)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Press Start 2P & VT323 com fallbacks seguros -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --wood-dark: #4a2614;
+      --wood-mid: #7d4724;
+      --wood-light: #a66535;
+      --parchment-bg: #f6e7c5;
+      --parchment-edge: #d9bc86;
+      --parchment-ink: #3b2010;
+      --gold: #ffd94a;
+      --gold-dark: #b37d10;
+      --iridium: #9c4de6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'VT323', monospace, system-ui, sans-serif;
+      color: var(--parchment-ink);
+      background: linear-gradient(180deg, #1b5fa8 0%, #2f85d1 40%, #63b0ec 78%, #9cd4f7 100%);
+      background-attachment: fixed;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+      line-height: 1.45;
+    }
+
+    .font-vt {
+      font-family: 'VT323', monospace, system-ui, sans-serif;
+    }
+
+    .pixelated {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Cenário de fundo Stardew Valley (nuvens, montanhas e cerca em CSS/SVG puro) */
+    .sv-sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sv-cloud {
+      position: absolute;
+      opacity: 0.88;
+      animation: driftCloud linear infinite;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(calc(100vw + 240px)); }
+    }
+
+    .sv-scenery-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 135px;
+      pointer-events: none;
+      z-index: 0;
+      background-repeat: repeat-x;
+      background-position: bottom center;
+      opacity: 0.92;
+    }
+
+    /* Moldura de madeira com pregos dourados */
+    .sv-wood-panel {
+      position: relative;
+      background: linear-gradient(180deg, #8c5228 0%, #693919 100%);
+      border: 4px solid #3c1e0e;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 224, 178, 0.35),
+        inset 0 -3px 0 rgba(38, 18, 7, 0.55),
+        0 8px 20px rgba(15, 25, 45, 0.38);
+    }
+
+    .sv-nail {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: #ffd94a;
+      border: 1px solid #593506;
+      box-shadow: inset 1px 1px 0 #fff7c2;
+      pointer-events: none;
+    }
+
+    /* Cartão de pergaminho */
+    .sv-parchment {
+      background: linear-gradient(180deg, #fbf0d5 0%, #f1dcb1 100%);
+      border: 3px solid #9c6f3e;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 6px rgba(92, 54, 24, 0.16);
+    }
+
+    /* Botões táteis em madeira */
+    .sv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-width: 3px;
+      border-style: solid;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 90ms ease, filter 120ms ease, box-shadow 90ms ease;
+    }
+    .sv-btn:hover {
+      filter: brightness(1.06);
+    }
+    .sv-btn:active {
+      transform: translateY(3px);
+      box-shadow: none !important;
+    }
+
+    .sv-btn-wood {
+      background: linear-gradient(180deg, #a86c3a 0%, #7d4a22 100%);
+      color: #fff6e6;
+      border-color: #3f220e;
+      box-shadow: inset 0 2px 0 rgba(255, 232, 194, 0.3), 0 4px 0 #3f220e;
+    }
+
+    .sv-btn-active {
+      background: linear-gradient(180deg, #ffd94a 0%, #e0a31e 100%);
+      color: #3b1e08;
+      border-color: #5c3605;
+      box-shadow: inset 0 2px 0 #fff8cf, 0 4px 0 #5c3605;
+    }
+
+    .sv-btn-import {
+      background: linear-gradient(180deg, #3c86db 0%, #245799 100%);
+      color: #fff8eb;
+      border-color: #132e54;
+      box-shadow: inset 0 2px 0 rgba(190, 224, 255, 0.35), 0 4px 0 #132e54;
+    }
+
+    .sv-btn-export {
+      background: linear-gradient(180deg, #5ca842 0%, #3d752a 100%);
+      color: #fff8eb;
+      border-color: #1e3d14;
+      box-shadow: inset 0 2px 0 rgba(205, 255, 180, 0.35), 0 4px 0 #1e3d14;
+    }
+
+    .sv-btn-danger {
+      background: linear-gradient(180deg, #d6493c 0%, #992a21 100%);
+      color: #fff5f2;
+      border-color: #4f120d;
+      box-shadow: inset 0 2px 0 rgba(255, 194, 186, 0.35), 0 4px 0 #4f120d;
+    }
+
+    /* Barra de busca */
+    .sv-search-input {
+      background: #fffaf0;
+      border: 3px solid #754624;
+      border-radius: 10px;
+      color: #381e0f;
+      box-shadow: inset 0 2px 4px rgba(74, 41, 21, 0.14);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .sv-search-input:focus {
+      outline: none;
+      border-color: #cf9127;
+      box-shadow: inset 0 2px 4px rgba(74, 41, 21, 0.1), 0 0 0 3px rgba(255, 217, 74, 0.48);
+    }
+
+    /* Card de peixe */
+    .sv-fish-card {
+      position: relative;
+      background: linear-gradient(180deg, #fcf2d8 0%, #f0daa9 100%);
+      border: 3px solid #7d4b26;
+      border-radius: 12px;
+      box-shadow: 0 5px 0 rgba(59, 30, 14, 0.45);
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .sv-fish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 rgba(59, 30, 14, 0.42);
+    }
+    .sv-fish-card.is-caught {
+      background: linear-gradient(180deg, #e7f6db 0%, #cde8b7 100%);
+      border-color: #3d752a;
+      box-shadow: 0 5px 0 rgba(30, 61, 20, 0.45);
+    }
+    .sv-fish-card.is-legendary {
+      border-color: #c78b14;
+      box-shadow: 0 5px 0 rgba(122, 74, 5, 0.55), 0 0 14px rgba(255, 217, 74, 0.35);
+    }
+
+    /* Animação suave da Vara de Irídio */
+    @keyframes floatRod {
+      0%, 100% { transform: translateY(0) rotate(-6deg); filter: drop-shadow(0 0 6px rgba(176, 98, 255, 0.55)); }
+      50% { transform: translateY(-5px) rotate(2deg); filter: drop-shadow(0 0 12px rgba(212, 140, 255, 0.85)); }
+    }
+    .iridium-rod-anim {
+      animation: floatRod 3.2s ease-in-out infinite;
+    }
+
+    /* Partícula de estrela dourada ao pescar */
+    @keyframes starPop {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35); }
+    }
+    .sv-star-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-weight: bold;
+      animation: starPop 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast */
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .sv-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 100;
+      animation: toastIn 220ms ease-out forwards;
+      max-width: calc(100vw - 24px);
+    }
+
+    /* Selects estilizados */
+    .sv-select {
+      background: #fff9ec;
+      border: 3px solid #754624;
+      border-radius: 10px;
+      color: #381e0f;
+      font-family: 'VT323', monospace, sans-serif;
+      font-size: 1.2rem;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .sv-select:focus {
+      outline: none;
+      border-color: #cf9127;
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Camada de Céu, Nuvens Animadas e Cenário Stardew Valley -->
+  <div class="sv-sky-layer" aria-hidden="true">
+    <!-- Nuvens em SVG pixel-art -->
+    <svg class="sv-cloud" style="top: 6%; animation-duration: 58s; animation-delay: -10s;" width="140" height="48" viewBox="0 0 28 10">
+      <rect x="6" y="0" width="12" height="2" fill="#ffffff"/>
+      <rect x="3" y="2" width="19" height="3" fill="#ffffff"/>
+      <rect x="0" y="5" width="28" height="3" fill="#f0f7ff"/>
+      <rect x="2" y="8" width="24" height="2" fill="#d5e9fc"/>
+    </svg>
+    <svg class="sv-cloud" style="top: 18%; animation-duration: 74s; animation-delay: -32s;" width="110" height="38" viewBox="0 0 22 8">
+      <rect x="4" y="0" width="10" height="2" fill="#ffffff"/>
+      <rect x="1" y="2" width="18" height="3" fill="#ffffff"/>
+      <rect x="0" y="5" width="22" height="3" fill="#e6f2ff"/>
+    </svg>
+    <svg class="sv-cloud" style="top: 32%; animation-duration: 90s; animation-delay: -50s;" width="96" height="34" viewBox="0 0 22 8">
+      <rect x="5" y="0" width="9" height="2" fill="#ffffff"/>
+      <rect x="2" y="2" width="17" height="3" fill="#f4faff"/>
+      <rect x="0" y="5" width="22" height="2" fill="#d8ecff"/>
+    </svg>
+
+    <!-- Montanhas verdes, grama e cerca de madeira no rodapé -->
+    <div class="sv-scenery-bottom" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22135%22 viewBox=%220 0 480 135%22><polygon points=%220,135 0,90 75,32 165,92 245,44 350,95 425,40 480,82 480,135%22 fill=%22%232e7d52%22/><polygon points=%220,135 0,100 105,58 210,104 320,60 440,102 480,86 480,135%22 fill=%22%233f9e46%22/><rect x=%220%22 y=%22106%22 width=%22480%22 height=%2229%22 fill=%22%2367b83b%22/><g fill=%22%237d4a22%22 stroke=%22%233b200e%22 stroke-width=%222%22><rect x=%220%22 y=%2294%22 width=%22480%22 height=%226%22/><rect x=%220%22 y=%22106%22 width=%22480%22 height=%226%22/><rect x=%2220%22 y=%2286%22 width=%2210%22 height=%2232%22/><rect x=%22100%22 y=%2286%22 width=%2210%22 height=%2232%22/><rect x=%22180%22 y=%2286%22 width=%2210%22 height=%2232%22/><rect x=%22260%22 y=%2286%22 width=%2210%22 height=%2232%22/><rect x=%22340%22 y=%2286%22 width=%2210%22 height=%2232%22/><rect x=%22420%22 y=%2286%22 width=%2210%22 height=%2232%22/></g></svg>');"></div>
+  </div>
+
+  <!-- Container Principal -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-5 pt-4 pb-28">
+
+    <!-- Cabeçalho Principal com Vara de Irídio -->
+    <header class="sv-wood-panel p-3 sm:p-4 mb-5">
+      <span class="sv-nail top-1.5 left-1.5"></span>
+      <span class="sv-nail top-1.5 right-1.5"></span>
+      <span class="sv-nail bottom-1.5 left-1.5"></span>
+      <span class="sv-nail bottom-1.5 right-1.5"></span>
+
+      <div class="sv-parchment p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Vara de Pesca de Irídio Oficial com fallback SVG pixel-art -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-xl bg-[#e7cfa2] border-3 border-[#8c5a2c] flex items-center justify-center p-2 shadow-inner">
+            <img
+              src="https://stardewvalleywiki.com/mediawiki/images/5/59/Iridium_Rod.png"
+              alt="Vara de Pesca de Irídio"
+              class="w-12 h-12 sm:w-16 sm:h-16 object-contain pixelated iridium-rod-anim"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+            />
+            <svg viewBox="0 0 24 24" class="hidden w-12 h-12 sm:w-16 sm:h-16 iridium-rod-anim pixelated" aria-label="Vara de Irídio Pixel Art">
+              <rect x="4" y="18" width="3" height="3" fill="#5e2499"/>
+              <rect x="6" y="16" width="3" height="3" fill="#8b38d9"/>
+              <rect x="8" y="14" width="3" height="3" fill="#b45bff"/>
+              <rect x="10" y="12" width="3" height="3" fill="#8b38d9"/>
+              <rect x="12" y="10" width="3" height="3" fill="#d98cff"/>
+              <rect x="14" y="8" width="3" height="3" fill="#8b38d9"/>
+              <rect x="16" y="6" width="3" height="3" fill="#5e2499"/>
+              <rect x="18" y="4" width="2" height="2" fill="#e5c7ff"/>
+              <rect x="19" y="6" width="1" height="10" fill="#ffffff" opacity="0.85"/>
+              <rect x="18" y="16" width="2" height="2" fill="#ffd94a"/>
+              <rect x="17" y="15" width="1" height="2" fill="#ff9f1c"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-pixel text-base sm:text-xl md:text-2xl text-[#522a11] leading-snug">
+              Guia de Pesca
+            </h1>
+            <p class="font-vt text-xl sm:text-2xl text-[#7a4923] leading-tight mt-0.5">
+              Stardew Valley • Checklist Completo de Pesca
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="px-2 py-0.5 rounded bg-[#d9b884] border border-[#8f6030] text-sm font-bold text-[#3b1f0d]">
+                Vara de Irídio Equipada
+              </span>
+              <span id="legendary-counter" class="px-2 py-0.5 rounded bg-[#ffe899] border border-[#b88116] text-sm font-bold text-[#6e4304]">
+                Lendários: 0 / 5
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progresso Global + Ações (Importar, Exportar, Resetar) -->
+        <div class="w-full lg:w-[430px] space-y-2.5">
+          <div class="flex items-center justify-between text-xl font-bold text-[#4a2610]">
+            <span>Progresso da Coleção</span>
+            <span id="global-progress-text">0 / 40 (0%)</span>
+          </div>
+          <div class="w-full h-5 rounded-full bg-[#d9bc8a] border-2 border-[#6e4120] overflow-hidden p-0.5">
+            <div id="global-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#5cb844] via-[#ffd94a] to-[#ff9914] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <!-- Input oculto com accept="*/*" para saves sem extensão no iPhone -->
+            <input id="save-file-input" type="file" accept="*/*" class="hidden" aria-label="Importar save ou backup" />
+            <button id="import-save-btn" type="button" class="sv-btn sv-btn-import px-3 py-1.5 text-lg font-bold flex-1 sm:flex-none">
+              <svg viewBox="0 0 16 16" class="w-4 h-4 shrink-0" aria-hidden="true">
+                <path d="M8 2v8M5 5l3-3 3 3M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+              </svg>
+              <span>Importar Save</span>
+            </button>
+            <button id="export-backup-btn" type="button" class="sv-btn sv-btn-export px-3 py-1.5 text-lg font-bold flex-1 sm:flex-none">
+              <svg viewBox="0 0 16 16" class="w-4 h-4 shrink-0" aria-hidden="true">
+                <path d="M8 10V2M5 7l3 3 3-3M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+              </svg>
+              <span>Exportar Backup</span>
+            </button>
+            <button id="reset-btn" type="button" class="sv-btn sv-btn-danger px-3 py-1.5 text-lg font-bold flex-1 sm:flex-none">
+              <svg viewBox="0 0 16 16" class="w-4 h-4 shrink-0" aria-hidden="true">
+                <rect x="3" y="4" width="10" height="2" fill="currentColor"/>
+                <rect x="6" y="2" width="4" height="2" fill="currentColor"/>
+                <rect x="4" y="6" width="8" height="8" fill="currentColor"/>
+                <rect x="6" y="8" width="1" height="4" fill="#992a21"/>
+                <rect x="9" y="8" width="1" height="4" fill="#992a21"/>
+              </svg>
+              <span>Resetar Checklist</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progresso por Estação -->
+      <div id="season-progress-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3"></div>
+    </header>
+
+    <!-- Pódio: Melhores Peixes para Pescar (Custo-Benefício) -->
+    <section class="sv-wood-panel p-2.5 sm:p-3 mb-5">
+      <div class="sv-parchment p-3.5 sm:p-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-pixel text-xs sm:text-sm text-[#572f14]">
+              Melhores Peixes (Custo-Benefício)
+            </h2>
+            <p class="text-lg text-[#754826]">
+              Ranking dinâmico baseado em <strong>Score = Preço Base ÷ Dificuldade</strong>
+            </p>
+          </div>
+          <button id="quick-sort-best-btn" type="button" class="sv-btn sv-btn-active px-3 py-1.5 text-lg font-bold self-start sm:self-auto">
+            Ordenar por Melhor Opção
+          </button>
+        </div>
+        <div id="podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- Barra de Pesquisa e Filtros Combináveis -->
+    <section class="sv-wood-panel p-2.5 sm:p-3 mb-5">
+      <div class="sv-parchment p-3.5 sm:p-4 space-y-3">
+        <!-- Pesquisa em tempo real -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="relative flex-1 w-full">
+            <svg viewBox="0 0 20 20" class="w-5 h-5 text-[#6e4122] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="fish-search-input"
+              type="search"
+              placeholder="Pesquisar peixe (ex: Achigã, Largemouth Bass, Lenda, Legend)..."
+              autocomplete="off"
+              class="sv-search-input w-full pl-10 pr-10 py-2 text-xl"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-[#e8cfa5] hover:bg-[#d9b884] text-[#4a2915] flex items-center justify-center font-bold"
+              aria-label="Limpar pesquisa"
+              title="Limpar pesquisa"
+            >
+              ×
+            </button>
+          </div>
+          <div id="search-results-count" class="text-xl font-bold text-[#4a2610] bg-[#ebd2a6] border-2 border-[#a87c4b] rounded-lg px-3 py-1.5 text-center whitespace-nowrap">
+            Mostrando 40 de 40 peixes
+          </div>
+        </div>
+
+        <!-- Botões de Estação -->
+        <div class="flex flex-wrap gap-2" id="season-filter-buttons" role="group" aria-label="Filtrar por estação">
+          <button type="button" data-season="all" class="sv-btn sv-btn-active px-3 py-1 text-lg font-bold">Todas</button>
+          <button type="button" data-season="Primavera" class="sv-btn sv-btn-wood px-3 py-1 text-lg font-bold">Primavera</button>
+          <button type="button" data-season="Verão" class="sv-btn sv-btn-wood px-3 py-1 text-lg font-bold">Verão</button>
+          <button type="button" data-season="Outono" class="sv-btn sv-btn-wood px-3 py-1 text-lg font-bold">Outono</button>
+          <button type="button" data-season="Inverno" class="sv-btn sv-btn-wood px-3 py-1 text-lg font-bold">Inverno</button>
+        </div>
+
+        <!-- Selects de Clima, Local, Status e Ordenação -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <label class="flex flex-col text-base font-bold text-[#5e3418]">
+            Clima
+            <select id="weather-filter" class="sv-select mt-0.5">
+              <option value="all">Todos os climas</option>
+              <option value="Sol">Sol</option>
+              <option value="Chuva">Chuva</option>
+              <option value="Qualquer">Qualquer clima</option>
+            </select>
+          </label>
+          <label class="flex flex-col text-base font-bold text-[#5e3418]">
+            Local
+            <select id="location-filter" class="sv-select mt-0.5">
+              <option value="all">Todos os locais</option>
+              <option value="Rio">Rio</option>
+              <option value="Oceano">Oceano</option>
+              <option value="Lago da Montanha">Lago da Montanha</option>
+              <option value="Floresta">Floresta / Bosque</option>
+              <option value="Esgoto">Esgoto</option>
+              <option value="Deserto">Deserto</option>
+              <option value="Minas">Minas</option>
+              <option value="Pântano">Pântano da Bruxa</option>
+            </select>
+          </label>
+          <label class="flex flex-col text-base font-bold text-[#5e3418]">
+            Status
+            <select id="status-filter" class="sv-select mt-0.5">
+              <option value="all">Todos</option>
+              <option value="pending">Pendentes</option>
+              <option value="caught">Pescados</option>
+            </select>
+          </label>
+          <label class="flex flex-col text-base font-bold text-[#5e3418]">
+            Ordenar por
+            <select id="sort-select" class="sv-select mt-0.5">
+              <option value="name">Nome (A-Z)</option>
+              <option value="score">Melhor Opção (Custo-Benefício)</option>
+              <option value="price">Preço Base (Maior)</option>
+              <option value="difficulty">Dificuldade (Menor)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid de Peixes -->
+    <main id="fish-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></main>
+
+    <!-- Estado Vazio -->
+    <div id="empty-state" class="hidden sv-wood-panel p-4 mt-4 text-center">
+      <div class="sv-parchment p-6">
+        <p class="font-pixel text-sm text-[#572f14] mb-2">Nenhum peixe encontrado!</p>
+        <p class="text-xl text-[#754826] mb-3">Tente limpar a pesquisa ou mudar os filtros selecionados.</p>
+        <button id="clear-filters-btn" type="button" class="sv-btn sv-btn-active px-4 py-2 text-lg font-bold">
+          Limpar Filtros
+        </button>
+      </div>
+    </div>
+
+    <footer class="text-center mt-8 text-lg text-[#fff7e2] drop-shadow-[0_2px_2px_rgba(0,0,0,0.65)]">
+      Feito para fazendeiros de Stardew Valley • 100% local e responsivo (seus dados ficam salvos no navegador)
+    </footer>
+  </div>
+
+  <!-- Modal de Confirmação de Reset -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="sv-wood-panel p-2.5 max-w-md w-full">
+      <div class="sv-parchment p-5 text-center space-y-4">
+        <h2 id="reset-modal-title" class="font-pixel text-xs sm:text-sm text-[#7a1e16]">Resetar Checklist</h2>
+        <p class="text-2xl text-[#4a2610] leading-snug">
+          Tem certeza que deseja zerar todos os peixes pescados?
+        </p>
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <button id="cancel-reset-btn" type="button" class="sv-btn sv-btn-wood px-4 py-2 text-lg font-bold">
+            Cancelar
+          </button>
+          <button id="confirm-reset-btn" type="button" class="sv-btn sv-btn-danger px-4 py-2 text-lg font-bold">
+            Sim, Zerar Tudo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Erro / Ajuda ao Importar Save -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="sv-wood-panel p-2.5 max-w-md w-full">
+      <div class="sv-parchment p-5 text-left space-y-3">
+        <h2 id="import-modal-title" class="font-pixel text-xs sm:text-sm text-[#572f14]">Importar Save</h2>
+        <p id="import-modal-message" class="text-xl text-[#4a2610] leading-snug"></p>
+        <div class="text-lg text-[#694024] bg-[#edd5ab] border-2 border-[#b68955] rounded-lg p-3 space-y-1">
+          <p class="font-bold text-[#3b2010]">Onde achar o save da fazenda:</p>
+          <p>• <strong>iPhone / iPad:</strong> app Arquivos → No Meu iPhone → Stardew Valley → pasta da fazenda → arquivo sem extensão.</p>
+          <p>• <strong>PC (Windows):</strong> <code>%appdata%\StardewValley\Saves\</code></p>
+          <p>• Ou importe um arquivo <strong>.json</strong> exportado por este site.</p>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button id="close-import-modal-btn" type="button" class="sv-btn sv-btn-export px-4 py-2 text-lg font-bold">
+            Entendi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="sv-toast" class="hidden sv-toast sv-wood-panel px-4 py-2.5 text-[#fff6df] text-lg sm:text-xl font-bold text-center"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 2. DADOS DOS 40 PEIXES (35 Comuns/Especiais + 5 Lendários Clássicos)
+      // ============================================================
+      const WIKI = 'https://stardewvalleywiki.com/mediawiki/images/';
+      const FISH_DATA = [
+        { id: '128', pt: 'Baiacu', en: 'Pufferfish', seasons: ['Verão'], weather: 'Sol', time: '12:00 – 16:00', location: 'Oceano', price: 200, diff: 80, category: 'Comum', color: '#f2c94c', img: WIKI + 'b/ba/Pufferfish.png' },
+        { id: '129', pt: 'Anchova', en: 'Anchovy', seasons: ['Primavera', 'Outono'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Oceano', price: 30, diff: 30, category: 'Comum', color: '#6b94c7', img: WIKI + '7/79/Anchovy.png' },
+        { id: '130', pt: 'Atum', en: 'Tuna', seasons: ['Verão', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Oceano', price: 100, diff: 70, category: 'Comum', color: '#45699e', img: WIKI + 'c/c5/Tuna.png' },
+        { id: '131', pt: 'Sardinha', en: 'Sardine', seasons: ['Primavera', 'Outono', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Oceano', price: 40, diff: 30, category: 'Comum', color: '#8ba8cc', img: WIKI + '0/04/Sardine.png' },
+        { id: '132', pt: 'Brema', en: 'Bream', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: '18:00 – 02:00', location: 'Rio', price: 45, diff: 35, category: 'Comum', color: '#5c84b5', img: WIKI + '8/82/Bream.png' },
+        { id: '136', pt: 'Achigã', en: 'Largemouth Bass', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Lago da Montanha', price: 100, diff: 50, category: 'Comum', color: '#5e8c54', img: WIKI + '1/11/Largemouth_Bass.png' },
+        { id: '137', pt: 'Achigã Pequeno', en: 'Smallmouth Bass', seasons: ['Primavera', 'Outono'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Rio', price: 50, diff: 28, category: 'Comum', color: '#709963', img: WIKI + 'a/a5/Smallmouth_Bass.png' },
+        { id: '138', pt: 'Truta Arco-Íris', en: 'Rainbow Trout', seasons: ['Verão'], weather: 'Sol', time: '06:00 – 19:00', location: 'Rio', price: 65, diff: 45, category: 'Comum', color: '#5cb89e', img: WIKI + '1/14/Rainbow_Trout.png' },
+        { id: '139', pt: 'Salmão', en: 'Salmon', seasons: ['Outono'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Rio', price: 75, diff: 50, category: 'Comum', color: '#e07a68', img: WIKI + 'e/e0/Salmon.png' },
+        { id: '140', pt: 'Picão-verde', en: 'Walleye', seasons: ['Outono', 'Inverno'], weather: 'Chuva', time: '12:00 – 02:00', location: 'Rio', price: 105, diff: 45, category: 'Comum', color: '#a38d4b', img: WIKI + '0/05/Walleye.png' },
+        { id: '141', pt: 'Perca', en: 'Perch', seasons: ['Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Rio', price: 55, diff: 35, category: 'Comum', color: '#b58d3f', img: WIKI + '4/43/Perch.png' },
+        { id: '142', pt: 'Carpa', en: 'Carp', seasons: ['Primavera', 'Verão', 'Outono'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Lago da Montanha', price: 30, diff: 15, category: 'Comum', color: '#b08968', img: WIKI + 'a/a8/Carp.png' },
+        { id: '143', pt: 'Bagre', en: 'Catfish', seasons: ['Primavera', 'Outono'], weather: 'Chuva', time: '06:00 – 00:00', location: 'Rio', price: 200, diff: 75, category: 'Comum', color: '#787d63', img: WIKI + '9/99/Catfish.png' },
+        { id: '144', pt: 'Lúcio', en: 'Pike', seasons: ['Verão', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Rio', price: 100, diff: 60, category: 'Comum', color: '#6b8f54', img: WIKI + '3/31/Pike.png' },
+        { id: '145', pt: 'Peixe-sol', en: 'Sunfish', seasons: ['Primavera', 'Verão'], weather: 'Sol', time: '06:00 – 19:00', location: 'Rio', price: 30, diff: 30, category: 'Comum', color: '#eb9e34', img: WIKI + '5/56/Sunfish.png' },
+        { id: '146', pt: 'Salmonete', en: 'Red Mullet', seasons: ['Verão', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Oceano', price: 75, diff: 55, category: 'Comum', color: '#c94f4f', img: WIKI + 'f/f2/Red_Mullet.png' },
+        { id: '147', pt: 'Arenque', en: 'Herring', seasons: ['Primavera', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Oceano', price: 30, diff: 25, category: 'Comum', color: '#5897ab', img: WIKI + 'f/f1/Herring.png' },
+        { id: '148', pt: 'Enguia', en: 'Eel', seasons: ['Primavera', 'Outono'], weather: 'Chuva', time: '16:00 – 02:00', location: 'Oceano', price: 85, diff: 70, category: 'Comum', color: '#5e785a', img: WIKI + '9/91/Eel.png' },
+        { id: '149', pt: 'Polvo', en: 'Octopus', seasons: ['Verão'], weather: 'Qualquer', time: '06:00 – 13:00', location: 'Oceano', price: 150, diff: 95, category: 'Comum', color: '#c96b4d', img: WIKI + '5/5a/Octopus.png' },
+        { id: '150', pt: 'Cioba', en: 'Red Snapper', seasons: ['Verão', 'Outono'], weather: 'Chuva', time: '06:00 – 19:00', location: 'Oceano', price: 50, diff: 40, category: 'Comum', color: '#d44c3d', img: WIKI + 'd/d3/Red_Snapper.png' },
+        { id: '151', pt: 'Lula', en: 'Squid', seasons: ['Inverno'], weather: 'Qualquer', time: '18:00 – 02:00', location: 'Oceano', price: 80, diff: 75, category: 'Comum', color: '#d4b8c7', img: WIKI + '8/81/Squid.png' },
+        { id: '154', pt: 'Pepino-do-mar', en: 'Sea Cucumber', seasons: ['Outono', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Oceano', price: 75, diff: 40, category: 'Comum', color: '#b59b5c', img: WIKI + 'a/a9/Sea_Cucumber.png' },
+        { id: '155', pt: 'Superpepino', en: 'Super Cucumber', seasons: ['Verão', 'Outono'], weather: 'Qualquer', time: '18:00 – 02:00', location: 'Oceano', price: 250, diff: 80, category: 'Comum', color: '#9f4dbf', img: WIKI + 'd/d5/Super_Cucumber.png' },
+        { id: '156', pt: 'Peixe-fantasma', en: 'Ghostfish', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Minas', price: 45, diff: 50, category: 'Comum', color: '#d7e8eb', img: WIKI + '7/72/Ghostfish.png' },
+        { id: '158', pt: 'Peixe-pedra', en: 'Stonefish', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Minas', price: 300, diff: 65, category: 'Comum', color: '#706a61', img: WIKI + '0/03/Stonefish.png' },
+        { id: '161', pt: 'Salmão-gelo', en: 'Ice Pip', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Minas', price: 500, diff: 85, category: 'Comum', color: '#61c3d9', img: WIKI + '6/63/Ice_Pip.png' },
+        { id: '162', pt: 'Enguia de Lava', en: 'Lava Eel', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Minas', price: 700, diff: 90, category: 'Comum', color: '#d63e2d', img: WIKI + '1/12/Lava_Eel.png' },
+        { id: '164', pt: 'Peixe-areia', en: 'Sandfish', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: '06:00 – 20:00', location: 'Deserto', price: 75, diff: 65, category: 'Comum', color: '#e6c57a', img: WIKI + 'b/bb/Sandfish.png' },
+        { id: '165', pt: 'Carpa Escorpião', en: 'Scorpion Carp', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: '06:00 – 20:00', location: 'Deserto', price: 150, diff: 90, category: 'Comum', color: '#b5563b', img: WIKI + '7/76/Scorpion_Carp.png' },
+        { id: '267', pt: 'Linguado-areia', en: 'Flounder', seasons: ['Primavera', 'Verão'], weather: 'Qualquer', time: '06:00 – 20:00', location: 'Oceano', price: 100, diff: 50, category: 'Comum', color: '#a89060', img: WIKI + '8/85/Flounder.png' },
+        { id: '269', pt: 'Carpa da Meia-noite', en: 'Midnight Carp', seasons: ['Outono', 'Inverno'], weather: 'Qualquer', time: '22:00 – 02:00', location: 'Lago da Montanha', price: 150, diff: 55, category: 'Comum', color: '#4c527a', img: WIKI + '3/33/Midnight_Carp.png' },
+        { id: '698', pt: 'Esturjão', en: 'Sturgeon', seasons: ['Verão', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Lago da Montanha', price: 200, diff: 78, category: 'Comum', color: '#627d7a', img: WIKI + '4/42/Sturgeon.png' },
+        { id: '699', pt: 'Truta-tigre', en: 'Tiger Trout', seasons: ['Outono', 'Inverno'], weather: 'Qualquer', time: '06:00 – 19:00', location: 'Rio', price: 150, diff: 60, category: 'Comum', color: '#d9833d', img: WIKI + '0/01/Tiger_Trout.png' },
+        { id: '795', pt: 'Salmão do Vazio', en: 'Void Salmon', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Pântano', price: 150, diff: 80, category: 'Especial', color: '#453159', img: WIKI + 'a/ad/Void_Salmon.png' },
+        { id: '796', pt: 'Peixe-gosma', en: 'Slimejack', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Esgoto', price: 100, diff: 55, category: 'Especial', color: '#5bd669', img: WIKI + '3/34/Slimejack.png' },
+
+        // --- Os 5 Lendários Clássicos ---
+        { id: '159', pt: 'Peixe-carmesim', en: 'Crimsonfish', seasons: ['Verão'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Oceano', price: 1500, diff: 95, legendary: true, category: 'Lendário', color: '#d93232', img: WIKI + 'd/dc/Crimsonfish.png' },
+        { id: '160', pt: 'Tamboril', en: 'Angler', seasons: ['Outono'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Rio', price: 900, diff: 85, legendary: true, category: 'Lendário', color: '#db7a2e', img: WIKI + 'b/bf/Angler.png' },
+        { id: '163', pt: 'Lenda', en: 'Legend', seasons: ['Primavera'], weather: 'Chuva', time: 'Qualquer horário', location: 'Lago da Montanha', price: 5000, diff: 110, legendary: true, category: 'Lendário', color: '#2ea84b', img: WIKI + '1/10/Legend.png' },
+        { id: '682', pt: 'Carpa Mutante', en: 'Mutant Carp', seasons: ['Primavera', 'Verão', 'Outono', 'Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Esgoto', price: 1000, diff: 80, legendary: true, category: 'Lendário', color: '#61bf41', img: WIKI + 'c/cb/Mutant_Carp.png' },
+        { id: '775', pt: 'Peixe-glaciar', en: 'Glacierfish', seasons: ['Inverno'], weather: 'Qualquer', time: 'Qualquer horário', location: 'Floresta', price: 1000, diff: 100, legendary: true, category: 'Lendário', color: '#47b8e0', img: WIKI + 'f/fd/Glacierfish.png' }
+      ];
+
+      // Calcula score (Preço / Dificuldade)
+      FISH_DATA.forEach(function (f) {
+        f.score = Number((f.price / f.diff).toFixed(2));
+      });
+      const TOP_3_IDS = FISH_DATA
+        .slice()
+        .sort(function (a, b) { return b.score - a.score; })
+        .slice(0, 3)
+        .map(function (f) { return f.id; });
+
+      // ============================================================
+      // 3. UTILITÁRIOS E PERSISTÊNCIA SEGURA (iOS / Safari)
+      // ============================================================
+      const STORAGE_KEY = 'stardew_fishing_checklist_v1';
+      let memoryCaught = [];
+      let caughtSet = new Set(safeLoadCaught());
+
+      const state = {
+        season: 'all',
+        weather: 'all',
+        location: 'all',
+        status: 'all',
+        sort: 'name',
+        search: ''
+      };
+
+      function safeLoadCaught() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return memoryCaught;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return memoryCaught;
+        }
+      }
+
+      function safeSaveCaught(set) {
+        const arr = Array.from(set);
+        memoryCaught = arr;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        } catch (err) {
+          // Fallback em memória já atualizado
+        }
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function fishSvgFallback(color) {
+        return '<svg viewBox="0 0 24 16" class="hidden w-10 h-10 pixelated" aria-hidden="true">' +
+          '<rect x="2" y="4" width="4" height="8" fill="' + color + '"/>' +
+          '<rect x="6" y="3" width="12" height="10" fill="' + color + '"/>' +
+          '<rect x="18" y="5" width="4" height="6" fill="' + color + '"/>' +
+          '<rect x="16" y="6" width="2" height="2" fill="#1e120a"/>' +
+          '<rect x="8" y="5" width="6" height="2" fill="#ffffff" opacity="0.35"/>' +
+        '</svg>';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('sv-toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 3200);
+      }
+
+      function spawnStars(x, y, isCatch) {
+        const symbols = isCatch ? ['★', '✦', '●'] : ['•'];
+        const colors = isCatch ? ['#ffd94a', '#fff4b8', '#61c3ff'] : ['#a87c4b'];
+        const count = isCatch ? 8 : 3;
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('span');
+          p.className = 'sv-star-particle';
+          p.textContent = symbols[i % symbols.length];
+          p.style.left = x + 'px';
+          p.style.top = y + 'px';
+          p.style.color = colors[i % colors.length];
+          p.style.fontSize = (14 + Math.random() * 10) + 'px';
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const dist = 34 + Math.random() * 38;
+          p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          p.style.setProperty('--dy', Math.sin(angle) * dist - 14 + 'px');
+          document.body.appendChild(p);
+          setTimeout(function () { p.remove(); }, 720);
+        }
+      }
+
+      // ============================================================
+      // 4. RENDERIZAÇÃO (PROGRESSO, PÓDIO E GRID)
+      // ============================================================
+      function updateProgressUI() {
+        const total = FISH_DATA.length;
+        const caught = FISH_DATA.filter(function (f) { return caughtSet.has(f.id); }).length;
+        const pct = total ? Math.round((caught / total) * 100) : 0;
+
+        document.getElementById('global-progress-text').textContent = caught + ' / ' + total + ' (' + pct + '%)';
+        document.getElementById('global-progress-bar').style.width = pct + '%';
+
+        const legTotal = FISH_DATA.filter(function (f) { return f.legendary; }).length;
+        const legCaught = FISH_DATA.filter(function (f) { return f.legendary && caughtSet.has(f.id); }).length;
+        document.getElementById('legendary-counter').textContent = 'Lendários: ' + legCaught + ' / ' + legTotal;
+
+        const seasons = [
+          { name: 'Primavera', bg: '#fce4ec', border: '#c46c8a', bar: '#e07a9c' },
+          { name: 'Verão', bg: '#fff3cd', border: '#c9971e', bar: '#ebb01e' },
+          { name: 'Outono', bg: '#fde2d0', border: '#bd6531', bar: '#d97636' },
+          { name: 'Inverno', bg: '#dceeff', border: '#4c87b8', bar: '#5ba0db' }
+        ];
+
+        const grid = document.getElementById('season-progress-grid');
+        grid.innerHTML = seasons.map(function (s) {
+          const list = FISH_DATA.filter(function (f) { return f.seasons.indexOf(s.name) !== -1; });
+          const done = list.filter(function (f) { return caughtSet.has(f.id); }).length;
+          const p = list.length ? Math.round((done / list.length) * 100) : 0;
+          return '<div class="rounded-lg px-2.5 py-1.5 border-2" style="background:' + s.bg + ';border-color:' + s.border + ';">' +
+            '<div class="flex justify-between text-base font-bold text-[#3b2010]">' +
+              '<span>' + s.name + '</span>' +
+              '<span>' + done + '/' + list.length + '</span>' +
+            '</div>' +
+            '<div class="w-full h-2.5 rounded bg-black/15 overflow-hidden mt-0.5">' +
+              '<div class="h-full rounded transition-all duration-300" style="width:' + p + '%;background:' + s.bar + ';"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderPodium() {
+        const top3 = FISH_DATA
+          .slice()
+          .sort(function (a, b) { return b.score - a.score; })
+          .slice(0, 3);
+
+        const medals = [
+          { label: '1º OURO', bg: '#fff4c2', border: '#c98e12', badge: '#ffd94a' },
+          { label: '2º PRATA', bg: '#f0f4f8', border: '#7b8fa3', badge: '#d2dce6' },
+          { label: '3º BRONZE', bg: '#f7e4d0', border: '#a36434', badge: '#df9d66' }
+        ];
+
+        document.getElementById('podium-grid').innerHTML = top3.map(function (f, i) {
+          const m = medals[i];
+          return '<div class="rounded-xl p-3 border-3 flex items-center gap-3" style="background:' + m.bg + ';border:3px solid ' + m.border + ';">' +
+            '<div class="w-12 h-12 shrink-0 rounded-lg bg-white/70 border-2 border-[#a87c4b] flex items-center justify-center">' +
+              '<img src="' + f.img + '" alt="' + f.pt + '" class="w-10 h-10 object-contain pixelated" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" />' +
+              fishSvgFallback(f.color) +
+            '</div>' +
+            '<div class="min-w-0 flex-1">' +
+              '<span class="inline-block px-1.5 py-0.2 rounded text-sm font-bold text-[#3b1e08] border border-black/20" style="background:' + m.badge + ';">' + m.label + '</span>' +
+              '<div class="text-xl font-bold text-[#3b1e08] truncate">' + f.pt + '</div>' +
+              '<div class="text-base text-[#694024]">' + f.price + 'g • Dif. ' + f.diff + ' • <strong>Score ' + f.score + '</strong></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function getFilteredFish() {
+        const q = normalizeText(state.search);
+        return FISH_DATA.filter(function (f) {
+          if (state.season !== 'all' && f.seasons.indexOf(state.season) === -1) return false;
+          if (state.weather !== 'all' && f.weather !== state.weather) return false;
+          if (state.location !== 'all' && f.location !== state.location) return false;
+          const isCaught = caughtSet.has(f.id);
+          if (state.status === 'caught' && !isCaught) return false;
+          if (state.status === 'pending' && isCaught) return false;
+          if (q) {
+            const hay = normalizeText(f.pt + ' ' + f.en);
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        }).sort(function (a, b) {
+          if (state.sort === 'score') return b.score - a.score;
+          if (state.sort === 'price') return b.price - a.price;
+          if (state.sort === 'difficulty') return a.diff - b.diff;
+          return a.pt.localeCompare(b.pt, 'pt-BR');
+        });
+      }
+
+      function renderFishGrid() {
+        const list = getFilteredFish();
+        const grid = document.getElementById('fish-grid');
+        const empty = document.getElementById('empty-state');
+        const counter = document.getElementById('search-results-count');
+
+        counter.textContent = 'Mostrando ' + list.length + ' de ' + FISH_DATA.length + ' peixes';
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = list.map(function (f) {
+          const isCaught = caughtSet.has(f.id);
+          const isTop3 = TOP_3_IDS.indexOf(f.id) !== -1;
+          const seasonTags = f.seasons.map(function (s) {
+            return '<span class="px-1.5 py-0.5 rounded bg-[#e8cfa5] border border-[#b08350] text-sm font-bold text-[#4a2610]">' + s + '</span>';
+          }).join(' ');
+
+          return '<article data-fish-id="' + f.id + '" class="sv-fish-card p-3 flex flex-col gap-2 ' + (isCaught ? 'is-caught ' : '') + (f.legendary ? 'is-legendary' : '') + '">' +
+            '<div class="flex items-start gap-2.5">' +
+              '<div class="w-14 h-14 shrink-0 rounded-xl bg-white/75 border-2 border-[#a87c4b] flex items-center justify-center p-1">' +
+                '<img src="' + f.img + '" alt="' + f.pt + '" class="w-12 h-12 object-contain pixelated" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" />' +
+                fishSvgFallback(f.color) +
+              '</div>' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex flex-wrap items-center gap-1">' +
+                  (f.legendary ? '<span class="px-1.5 rounded bg-[#ffd94a] border border-[#9c6806] text-xs font-bold text-[#4f3100]">★ LENDÁRIO</span>' : '') +
+                  (isTop3 ? '<span class="px-1.5 rounded bg-[#ffea94] border border-[#b37d10] text-xs font-bold text-[#5c3b00]">MELHOR OPÇÃO</span>' : '') +
+                '</div>' +
+                '<h3 class="text-2xl font-bold text-[#3b1e08] leading-tight truncate">' + f.pt + '</h3>' +
+                '<p class="text-base text-[#754826] leading-none truncate">' + f.en + '</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="flex flex-wrap gap-1">' + seasonTags + '</div>' +
+
+            '<div class="text-lg text-[#4a2610] bg-white/50 rounded-lg border border-[#c7a16b] px-2.5 py-1.5 space-y-0.5 leading-tight">' +
+              '<div><strong>Local:</strong> ' + f.location + '</div>' +
+              '<div><strong>Clima:</strong> ' + f.weather + ' • <strong>Hora:</strong> ' + f.time + '</div>' +
+              '<div><strong>Preço:</strong> ' + f.price + 'g • <strong>Dif.:</strong> ' + f.diff + ' • <strong>Score:</strong> ' + f.score + '</div>' +
+            '</div>' +
+
+            '<button type="button" data-toggle-fish="' + f.id + '" class="sv-btn mt-auto w-full py-1.5 text-lg font-bold ' + (isCaught ? 'sv-btn-export' : 'sv-btn-wood') + '">' +
+              (isCaught ? '✓ Pescado' : 'Marcar como Pescado') +
+            '</button>' +
+          '</article>';
+        }).join('');
+      }
+
+      // Delegação de clique para marcar/desmarcar peixe
+      document.getElementById('fish-grid').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-toggle-fish]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-toggle-fish');
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        if (caughtSet.has(id)) {
+          caughtSet.delete(id);
+          spawnStars(cx, cy, false);
+        } else {
+          caughtSet.add(id);
+          spawnStars(cx, cy, true);
+        }
+        safeSaveCaught(caughtSet);
+        updateProgressUI();
+        renderFishGrid();
+      });
+
+      // ============================================================
+      // 5. FILTROS, PESQUISA E ORDENAÇÃO
+      // ============================================================
+      const searchInput = document.getElementById('fish-search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+
+      searchInput.addEventListener('input', function () {
+        state.search = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+        renderFishGrid();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.search = '';
+        clearSearchBtn.classList.add('hidden');
+        renderFishGrid();
+        searchInput.focus();
+      });
+
+      document.getElementById('season-filter-buttons').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-season]');
+        if (!btn) return;
+        state.season = btn.getAttribute('data-season');
+        document.querySelectorAll('#season-filter-buttons [data-season]').forEach(function (el) {
+          el.classList.toggle('sv-btn-active', el === btn);
+          el.classList.toggle('sv-btn-wood', el !== btn);
+        });
+        renderFishGrid();
+      });
+
+      document.getElementById('weather-filter').addEventListener('change', function (e) {
+        state.weather = e.target.value;
+        renderFishGrid();
+      });
+
+      document.getElementById('location-filter').addEventListener('change', function (e) {
+        state.location = e.target.value;
+        renderFishGrid();
+      });
+
+      document.getElementById('status-filter').addEventListener('change', function (e) {
+        state.status = e.target.value;
+        renderFishGrid();
+      });
+
+      document.getElementById('sort-select').addEventListener('change', function (e) {
+        state.sort = e.target.value;
+        renderFishGrid();
+      });
+
+      document.getElementById('quick-sort-best-btn').addEventListener('click', function () {
+        state.sort = 'score';
+        document.getElementById('sort-select').value = 'score';
+        renderFishGrid();
+        showToast('Ordenado por Melhor Opção (Custo-Benefício)!');
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', function () {
+        state.season = 'all';
+        state.weather = 'all';
+        state.location = 'all';
+        state.status = 'all';
+        state.sort = 'name';
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        document.getElementById('weather-filter').value = 'all';
+        document.getElementById('location-filter').value = 'all';
+        document.getElementById('status-filter').value = 'all';
+        document.getElementById('sort-select').value = 'name';
+        document.querySelectorAll('#season-filter-buttons [data-season]').forEach(function (el) {
+          const active = el.getAttribute('data-season') === 'all';
+          el.classList.toggle('sv-btn-active', active);
+          el.classList.toggle('sv-btn-wood', !active);
+        });
+        renderFishGrid();
+      });
+
+      // ============================================================
+      // 6. RESET COM MODAL DE CONFIRMAÇÃO
+      // ============================================================
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', function () {
+        resetModal.classList.add('hidden');
+      });
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+      document.getElementById('confirm-reset-btn').addEventListener('click', function () {
+        caughtSet.clear();
+        safeSaveCaught(caughtSet);
+        resetModal.classList.add('hidden');
+        updateProgressUI();
+        renderFishGrid();
+        showToast('Checklist resetado com sucesso! Boa pescaria!');
+      });
+
+      // ============================================================
+      // 7. IMPORTADOR BLINDADO DE SAVE (XML 1.6/Legado + JSON)
+      // ============================================================
+      const importModal = document.getElementById('import-modal');
+      function openImportModal(title, msg) {
+        document.getElementById('import-modal-title').textContent = title;
+        document.getElementById('import-modal-message').textContent = msg;
+        importModal.classList.remove('hidden');
+      }
+      document.getElementById('close-import-modal-btn').addEventListener('click', function () {
+        importModal.classList.add('hidden');
+      });
+      importModal.addEventListener('click', function (e) {
+        if (e.target === importModal) importModal.classList.add('hidden');
+      });
+
+      function extractFishIdsFromXML(xmlText) {
+        const ids = new Set();
+        // Tentativa 1: DOMParser (suporta namespaces)
+        try {
+          const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          if (!doc.querySelector('parsererror')) {
+            const nodes = doc.getElementsByTagName('*');
+            for (let i = 0; i < nodes.length; i++) {
+              const local = nodes[i].localName || nodes[i].nodeName;
+              if (local === 'fishCaught') {
+                const keyEls = nodes[i].getElementsByTagName('*');
+                for (let j = 0; j < keyEls.length; j++) {
+                  const kl = keyEls[j].localName || keyEls[j].nodeName;
+                  if (kl === 'string' || kl === 'int') {
+                    const txt = (keyEls[j].textContent || '').trim();
+                    if (/^(\(O\))?\d{2,4}$/i.test(txt)) {
+                      ids.add(txt.replace(/^\(O\)/i, ''));
+                    }
+                  }
+                }
+              }
+            }
+          }
+        } catch (err) {
+          // Segue para fallback regex
+        }
+
+        // Tentativa 2: Fallback Regex (para saves gigantes ou com caracteres especiais)
+        if (ids.size === 0) {
+          const blockMatch = xmlText.match(/<fishCaught[\s\S]*?<\/fishCaught>/i);
+          if (blockMatch) {
+            const re = /<key>\s*<(?:string|int)>(\(O\))?(\d{2,4})<\/(?:string|int)>\s*<\/key>/gi;
+            let m;
+            while ((m = re.exec(blockMatch[0])) !== null) {
+              ids.add(m[2]);
+            }
+          } else {
+            return { foundSection: false, ids: [] };
+          }
+        }
+        return { foundSection: true, ids: Array.from(ids) };
+      }
+
+      const saveInput = document.getElementById('save-file-input');
+      document.getElementById('import-save-btn').addEventListener('click', function () {
+        saveInput.value = '';
+        saveInput.click();
+      });
+
+      saveInput.addEventListener('change', async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        try {
+          const text = (await file.text()).trim();
+          let importedIds = [];
+
+          if (text.startsWith('{') || text.startsWith('[')) {
+            const parsed = JSON.parse(text);
+            const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.caught) ? parsed.caught : null);
+            if (!arr) {
+              openImportModal('JSON inválido', 'O arquivo JSON não possui uma lista válida de peixes pescados.');
+              return;
+            }
+            importedIds = arr.map(function (x) { return String(x).replace(/^\(O\)/i, '').trim(); });
+          } else {
+            const res = extractFishIdsFromXML(text);
+            if (!res.foundSection) {
+              openImportModal('Seção <fishCaught> não encontrada', 'Não encontramos os dados de pesca neste arquivo. Confira se você selecionou o arquivo de save correto da sua fazenda.');
+              return;
+            }
+            importedIds = res.ids;
+          }
+
+          const validIdSet = new Set(FISH_DATA.map(function (f) { return f.id; }));
+          let matched = 0;
+          let added = 0;
+
+          importedIds.forEach(function (id) {
+            if (validIdSet.has(id)) {
+              matched++;
+              if (!caughtSet.has(id)) {
+                caughtSet.add(id);
+                added++;
+              }
+            }
+          });
+
+          safeSaveCaught(caughtSet);
+          updateProgressUI();
+          renderFishGrid();
+          showToast('Save importado! ' + matched + ' peixes encontrados (' + added + ' novos marcados).');
+        } catch (err) {
+          openImportModal('Erro ao ler arquivo', 'Não foi possível ler "' + file.name + '". Tente novamente com um save XML ou backup JSON.');
+        } finally {
+          saveInput.value = '';
+        }
+      });
+
+      // Exportar Backup JSON
+      document.getElementById('export-backup-btn').addEventListener('click', function () {
+        const data = {
+          app: 'Guia de Pesca - Stardew Valley',
+          exportedAt: new Date().toISOString(),
+          caught: Array.from(caughtSet)
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'stardew-pesca-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exportado com sucesso!');
+      });
+
+      // Inicialização
+      updateProgressUI();
+      renderPodium();
+      renderFishGrid();
+    })();
+  </script>
+</body>
+</html>
